@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-235502-95D9-RefuteBellDiagonalEntanglementDistanceFormula",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For a two-qubit Bell-diagonal state, let $p=(p_0,p_1,p_2,p_3)$ be its Bell weights, $\\rho_{\\mathrm{BD}}(p)$ its density matrix, and $c(p)$ its concurrence. The authors reported numerical evidence that their mixed-state entanglement distance $E$ satisfies\n$$E\\bigl(\\rho_{\\mathrm{BD}}(p)\\bigr)=2c(p)^2$$\nfor every Bell probability vector. Refute this proposed identity by showing that there is an admissible $p$ for which the equality fails.",
+          "title": "Refute the proposed concurrence formula for Bell-diagonal entanglement distance",
+          "value": "Tests whether component-dependent local rotations in the proposed entanglement measure preserve the concurrence formula across all Bell-diagonal states."
+        },
+        "zh": {
+          "statement": "设 $p=(p_0,p_1,p_2,p_3)$ 是双量子比特贝尔对角态的贝尔权重，$\\rho_{\\mathrm{BD}}(p)$ 是其密度矩阵，$c(p)$ 是其并发度。原作者报告的数值证据表明，他们定义的混态纠缠距离 $E$ 可能对每个贝尔概率向量满足\n$$E\\bigl(\\rho_{\\mathrm{BD}}(p)\\bigr)=2c(p)^2.$$\n找出一个使等式失效的可取 $p$，从而反驳这一猜想。",
+          "title": "反驳贝尔对角态纠缠距离的并发度公式",
+          "value": "检验这一纠缠度量允许各分量独立作局部旋转时，并发度公式是否仍对所有贝尔对角态成立。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Arthur Vesperini",
+          "Ghofrane Bel-Hadj-Aissa",
+          "Roberto Franzosi"
+        ],
+        "locator": "arXiv:2205.07143v2. Applications, Bell diagonal states, page 4, after equation 25, and Figure 2 on page 5. The distance definitions are on page 3 in equations 17–22.",
+        "path": "README.md",
+        "prior_credit": "Vesperini, Bel-Hadj-Aissa and Franzosi proposed the identity on numerical grounds. Trureturing recorded the claim in issue 20089 and formalized a two-qubit counterexample.",
+        "revision": "dbc00c561b792197bc1a1f95ed059808f72aa8b5",
+        "sha256": "c06331b542ad80e1df54073afd75b652c33aad065bec8ead29e548d2064ba007"
+      },
+      "state": "preparing",
+      "target_digest": "e7b798c478c6780a561d33241887d1d3f8a2a728b0a6ad9ba024b7a666c00f8b"
+    }
+  }
 }
