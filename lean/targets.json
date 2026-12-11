@@ -24,6 +24,30 @@
           "value": "检验这一纠缠度量允许各分量独立作局部旋转时，并发度公式是否仍对所有贝尔对角态成立。"
         }
       },
+      "review": {
+        "boundary_cases": "Zero Bell or ensemble weights are admissible. A size zero ensemble is excluded by normalization, and a Bell weight of one half gives zero concurrence if it is the maximum.",
+        "correspondence": {
+          "conclusion": "The source conjectures universal agreement with twice squared concurrence. The frozen manuscript and Lean target ask for an admissible counterexample to that same equality.",
+          "correspondence": "The four signed Bell vectors, their weighted projectors, the maximum weight concurrence and the independent site rotation families match the respective frozen Lean definitions.",
+          "definitions": "Equations four and seventeen through twenty two supply local Pauli directions, site correlation distance and the nested ensemble optimization. Equation twenty four supplies the Bell mixture.",
+          "hypotheses": "The input is a two qubit Bell probability vector. Admissible finite ensembles reconstruct its density matrix from nonnegative weights of sum one and positive semidefinite trace one components.",
+          "reviewer": "site-review-hQY5-R2jsQtrOg-0GH4m0H1nK389X__fEcki-vWsh1A",
+          "scope": "The conjectured Bell diagonal identity is the scope of this review. The common minimizing decomposition conjecture and the analytic minimization problem have separate source coordinates.",
+          "source_statement": "The paragraph after Equation twenty five on page four reports numerical evidence for the Bell diagonal identity. Figure two on page five displays half of the entanglement distance."
+        },
+        "dependencies": "The frozen target imports Mathlib only. The separately prepared proof uses Trureturing's fixed theorem for the counterexample and compares its definitions with those frozen here.",
+        "domains": "States are complex four by four matrices in the two qubit product basis. Bell weights and direction vectors are real and every ensemble has a finite number of density matrices.",
+        "evidence": {
+          "audit_sha256": "a59247d9afbb3021abb30255a0bd7adb170df267fad882d0d2818b4b987c95ce",
+          "owner_pull_request": 1,
+          "proposal_sha256": "44ac4bc2b58684e5f599b22aa8bddd50d35203129433c300d932333b6ffaa06a"
+        },
+        "nonvacuity": "Every admissible Bell mixture has a singleton ensemble, and identity rotations give a feasible family at each site. A coordinate unit vector is a feasible Pauli direction.",
+        "preparer": "site-publication-dbc00c561b792197bc1a1f95ed059808f72aa8b5",
+        "reviewer": "site-review-hQY5-R2jsQtrOg-0GH4m0H1nK389X__fEcki-vWsh1A",
+        "source_sha256": "c06331b542ad80e1df54073afd75b652c33aad065bec8ead29e548d2064ba007",
+        "target_digest": "e7b798c478c6780a561d33241887d1d3f8a2a728b0a6ad9ba024b7a666c00f8b"
+      },
       "source": {
         "authors": [
           "Arthur Vesperini",
@@ -36,7 +60,7 @@
         "revision": "dbc00c561b792197bc1a1f95ed059808f72aa8b5",
         "sha256": "c06331b542ad80e1df54073afd75b652c33aad065bec8ead29e548d2064ba007"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "e7b798c478c6780a561d33241887d1d3f8a2a728b0a6ad9ba024b7a666c00f8b"
     }
   }
