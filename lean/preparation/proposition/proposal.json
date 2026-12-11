@@ -1,0 +1,107 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For a two-qubit Bell-diagonal state, let $p=(p_0,p_1,p_2,p_3)$ be its Bell weights, $\\rho_{\\mathrm{BD}}(p)$ its density matrix, and $c(p)$ its concurrence. The authors reported numerical evidence that their mixed-state entanglement distance $E$ satisfies\n$$E\\bigl(\\rho_{\\mathrm{BD}}(p)\\bigr)=2c(p)^2$$\nfor every Bell probability vector. Refute this proposed identity by showing that there is an admissible $p$ for which the equality fails.",
+      "id": "proposition",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ¬ (∀ p : Fin 4 → ℝ, (∀ α, 0 ≤ p α) → ∑ α, p α = 1 →\n    bellDistanceED (bellDistanceBellDiagonal p) = 2 * (bellDistanceConcurrence p) ^ 2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The Bell weights satisfy $p_\\alpha\\ge0$ and $\\sum_{\\alpha=0}^3p_\\alpha=1$. The state and concurrence are defined by the four Bell vectors in the order below.\n\n$$\n\\begin{aligned}\n\\psi_0&=(|00\\rangle+|11\\rangle)/\\sqrt2, &\n\\psi_1&=(|00\\rangle-|11\\rangle)/\\sqrt2,\\\\\n\\psi_2&=(|01\\rangle+|10\\rangle)/\\sqrt2, &\n\\psi_3&=(|01\\rangle-|10\\rangle)/\\sqrt2,\\\\\n\\rho_{\\mathrm{BD}}(p)&=\\sum_{\\alpha=0}^{3}p_\\alpha|\\psi_\\alpha\\rangle\\langle\\psi_\\alpha|, &\nc(p)&=\\max\\bigl(0,\\,2\\max_{0\\le\\alpha\\le3}p_\\alpha-1\\bigr).\n\\end{aligned}\n$$",
+      "id": "bell-state-and-concurrence",
+      "lean_fragment": "noncomputable def bellDistanceBellProjector (α : Fin 4) : BellDistanceMatrix :=\n  Matrix.of fun i j =>\n    if α = 0 then\n      if i = (0, 0) ∧ j = (0, 0) then (1 / 2 : ℂ) else\n      if i = (1, 1) ∧ j = (1, 1) then (1 / 2 : ℂ) else\n      if i = (0, 0) ∧ j = (1, 1) then (1 / 2 : ℂ) else\n      if i = (1, 1) ∧ j = (0, 0) then (1 / 2 : ℂ) else 0\n    else if α = 1 then\n      if i = (0, 0) ∧ j = (0, 0) then (1 / 2 : ℂ) else\n      if i = (1, 1) ∧ j = (1, 1) then (1 / 2 : ℂ) else\n      if i = (0, 0) ∧ j = (1, 1) then (-1 / 2 : ℂ) else\n      if i = (1, 1) ∧ j = (0, 0) then (-1 / 2 : ℂ) else 0\n    else if α = 2 then\n      if i = (0, 1) ∧ j = (0, 1) then (1 / 2 : ℂ) else\n      if i = (1, 0) ∧ j = (1, 0) then (1 / 2 : ℂ) else\n      if i = (0, 1) ∧ j = (1, 0) then (1 / 2 : ℂ) else\n      if i = (1, 0) ∧ j = (0, 1) then (1 / 2 : ℂ) else 0\n    else\n      if i = (0, 1) ∧ j = (0, 1) then (1 / 2 : ℂ) else\n      if i = (1, 0) ∧ j = (1, 0) then (1 / 2 : ℂ) else\n      if i = (0, 1) ∧ j = (1, 0) then (-1 / 2 : ℂ) else\n      if i = (1, 0) ∧ j = (0, 1) then (-1 / 2 : ℂ) else 0\n\nnoncomputable def bellDistanceBellDiagonal (p : Fin 4 → ℝ) : BellDistanceMatrix :=\n  ∑ α, (p α : ℂ) • bellDistanceBellProjector α\n\ndef bellDistanceConcurrence (p : Fin 4 → ℝ) : ℝ :=\n  max 0 (2 * Finset.univ.sup' Finset.univ_nonempty p - 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For site $\\mu\\in\\{0,1\\}$, let $\\sigma_i^{(\\mu)}$ be the Pauli matrix $\\sigma_i$ on that site and the identity on the other. Define the site quantum correlation distance by\n\n$$\n\\begin{aligned}\nH_\\mu(n)&=\\sum_{i\\in\\{x,y,z\\}} n_i\\sigma_i^{(\\mu)},\\\\\nC_\\mu(\\sigma)&=\\operatorname{Re}\\operatorname{tr}(\\sigma^2)\n-\\sup_{\\substack{n\\in\\mathbb R^3\\\\\\lVert n\\rVert_2=1}}\n   \\operatorname{Re}\\operatorname{tr}\\bigl(\\sigma H_\\mu(n)\\sigma H_\\mu(n)\\bigr).\n\\end{aligned}\n$$",
+      "id": "site-quantum-correlation-distance",
+      "lean_fragment": "def bellDistanceOnSite (μ : Fin 2) (U : Matrix (Fin 2) (Fin 2) ℂ) :\n    BellDistanceMatrix :=\n  if μ = 0 then Matrix.of (fun i j => if i.2 = j.2 then U i.1 j.1 else 0)\n  else Matrix.of (fun i j => if i.1 = j.1 then U i.2 j.2 else 0)\n\nnoncomputable def bellDistancePauli (i : Fin 3) : Matrix (Fin 2) (Fin 2) ℂ :=\n  if i = 0 then !![0, 1; 1, 0]\n  else if i = 1 then !![0, -Complex.I; Complex.I, 0]\n  else !![1, 0; 0, -1]\n\nnoncomputable def bellDistanceSitePauli (μ : Fin 2) (i : Fin 3) :\n    BellDistanceMatrix :=\n  bellDistanceOnSite μ (bellDistancePauli i)\n\nnoncomputable def bellDistanceSiteQCD (μ : Fin 2) (σ : BellDistanceMatrix) : ℝ :=\n  Complex.re (Matrix.trace (σ * σ)) -\n    sSup {x : ℝ | ∃ n : Fin 3 → ℝ,\n      (∑ i, n i ^ 2 = 1) ∧\n        x = Complex.re (Matrix.trace\n          (σ * (∑ i, (n i : ℂ) • bellDistanceSitePauli μ i) * σ *\n            (∑ i, (n i : ℂ) • bellDistanceSitePauli μ i)))}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The outer infimum ranges over all finite ensembles of any size $k\\ge1$ with $w_j\\ge0$, $\\sum_j w_j=1$, and positive semidefinite trace-one matrices $\\rho_j$ satisfying $\\rho=\\sum_j w_j\\rho_j$. In each site's inner infimum, each component has its own rotation $U_j^{(\\mu)}$, obtained by placing $U_j\\in\\mathrm{SU}(2)$ on site $\\mu$ and the identity on the other.",
+      "id": "ensemble-domain",
+      "lean_fragment": "noncomputable def bellDistanceED (ρ : BellDistanceMatrix) : ℝ :=\n  sInf {x : ℝ | ∃ (k : ℕ) (p : Fin k → ℝ) (ρs : Fin k → BellDistanceMatrix)\n      (_hp : ∀ j, 0 ≤ p j) (_hsum : ∑ j, p j = 1)\n      (_hstate : ∀ j, (ρs j).PosSemidef ∧ Matrix.trace (ρs j) = 1)\n      (_hmix : ∑ j, (p j : ℂ) • ρs j = ρ),\n    x = ∑ μ : Fin 2, sInf {y : ℝ | ∃ U, y = bellDistanceSiteQCD μ (bellDistanceRotated μ p ρs U)}}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The outer infimum ranges over all finite ensembles of any size $k\\ge1$ with $w_j\\ge0$, $\\sum_j w_j=1$, and positive semidefinite trace-one matrices $\\rho_j$ satisfying $\\rho=\\sum_j w_j\\rho_j$. In each site's inner infimum, each component has its own rotation $U_j^{(\\mu)}$, obtained by placing $U_j\\in\\mathrm{SU}(2)$ on site $\\mu$ and the identity on the other.\n\n$$\n\\begin{aligned}\n\\sigma_\\mu(U)&=\\sum_{j=1}^k w_j\\,U_j^{(\\mu)}\\rho_j(U_j^{(\\mu)})^\\dagger,\\\\",
+      "id": "component-rotations",
+      "lean_fragment": "noncomputable def bellDistanceRotated {k : ℕ} (μ : Fin 2) (p : Fin k → ℝ)\n    (ρs : Fin k → BellDistanceMatrix) (U : Fin k → Matrix.specialUnitaryGroup (Fin 2) ℂ) :\n    BellDistanceMatrix :=\n  ∑ j, (p j : ℂ) •\n    (bellDistanceOnSite μ (U j) * ρs j * Matrix.conjTranspose (bellDistanceOnSite μ (U j)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\begin{aligned}\n\\sigma_\\mu(U)&=\\sum_{j=1}^k w_j\\,U_j^{(\\mu)}\\rho_j(U_j^{(\\mu)})^\\dagger,\\\\\nE(\\rho)&=\\inf_{\\{(w_j,\\rho_j)\\}_{j=1}^k}\\;\n  \\sum_{\\mu=0}^1 \\inf_{(U_1,\\ldots,U_k)\\in\\mathrm{SU}(2)^k}\n      C_\\mu\\bigl(\\sigma_\\mu(U)\\bigr).\n\\end{aligned}\n$$\n\nThe two-site sum uses the site indexing of equations 17–19 and the normalization in Figures 2 and 3. The printed sum in equation 22 starts at site 1.",
+      "id": "entanglement-distance",
+      "lean_fragment": "noncomputable def bellDistanceED (ρ : BellDistanceMatrix) : ℝ :=\n  sInf {x : ℝ | ∃ (k : ℕ) (p : Fin k → ℝ) (ρs : Fin k → BellDistanceMatrix)\n      (_hp : ∀ j, 0 ≤ p j) (_hsum : ∑ j, p j = 1)\n      (_hstate : ∀ j, (ρs j).PosSemidef ∧ Matrix.trace (ρs j) = 1)\n      (_hmix : ∑ j, (p j : ℂ) • ρs j = ρ),\n    x = ∑ μ : Fin 2, sInf {y : ℝ | ∃ U, y = bellDistanceSiteQCD μ (bellDistanceRotated μ p ρs U)}}",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-dbc00c561b792197bc1a1f95ed059808f72aa8b5",
+  "reading": {
+    "en": {
+      "contribution": "The target asks for a valid Bell mixture whose optimized entanglement distance differs from twice its squared concurrence.",
+      "credit": "Arthur Vesperini, Ghofrane Bel-Hadj-Aissa and Roberto Franzosi proposed the identity on numerical grounds in their 2022 preprint. Trureturing later formalized a counterexample.",
+      "motivation": "Bell diagonal states test whether concurrence determines the proposed mixed state entanglement distance. The paper reports numerical support for the identity and plots a face of the Bell tetrahedron.",
+      "statement": "For a two-qubit Bell-diagonal state, let $p=(p_0,p_1,p_2,p_3)$ be its Bell weights, $\\rho_{\\mathrm{BD}}(p)$ its density matrix, and $c(p)$ its concurrence. The authors reported numerical evidence that their mixed-state entanglement distance $E$ satisfies\n$$E\\bigl(\\rho_{\\mathrm{BD}}(p)\\bigr)=2c(p)^2$$\nfor every Bell probability vector. Refute this proposed identity by showing that there is an admissible $p$ for which the equality fails.",
+      "title": "Refute the proposed concurrence formula for Bell-diagonal entanglement distance"
+    },
+    "zh": {
+      "contribution": "冻结命题要求找出一个满足概率条件的贝尔混合态，使优化所得的纠缠距离与平方并发度的两倍不同。",
+      "credit": "Arthur Vesperini、Ghofrane Bel-Hadj-Aissa 和 Roberto Franzosi 在二〇二二年的预印本中依据数值证据提出该等式。Trureturing 后续将一个反例形式化。",
+      "motivation": "贝尔对角态可以检验所提出的混态纠缠距离能否由并发度确定。原作者报告了支持该关系的数值证据。",
+      "statement": "设 $p=(p_0,p_1,p_2,p_3)$ 是双量子比特贝尔对角态的贝尔权重，$\\rho_{\\mathrm{BD}}(p)$ 是其密度矩阵，$c(p)$ 是其并发度。原作者报告的数值证据表明，他们定义的混态纠缠距离 $E$ 可能对每个贝尔概率向量满足\n$$E\\bigl(\\rho_{\\mathrm{BD}}(p)\\bigr)=2c(p)^2.$$\n找出一个使等式失效的可取 $p$，从而反驳这一猜想。",
+      "title": "反驳贝尔对角态纠缠距离的并发度公式"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-235502-95D9-RefuteBellDiagonalEntanglementDistanceFormula",
+  "review_scope": {
+    "boundary_cases": "Zero Bell or ensemble weights are admissible. A size zero ensemble is excluded by normalization, and a Bell weight of one half gives zero concurrence if it is the maximum.",
+    "correspondence": {
+      "conclusion": "The source conjectures universal agreement with twice squared concurrence. The frozen manuscript and Lean target ask for an admissible counterexample to that same equality.",
+      "correspondence": "The four signed Bell vectors, their weighted projectors, the maximum weight concurrence and the independent site rotation families match the respective frozen Lean definitions.",
+      "definitions": "Equations four and seventeen through twenty two supply local Pauli directions, site correlation distance and the nested ensemble optimization. Equation twenty four supplies the Bell mixture.",
+      "hypotheses": "The input is a two qubit Bell probability vector. Admissible finite ensembles reconstruct its density matrix from nonnegative weights of sum one and positive semidefinite trace one components.",
+      "reviewer": "site-review-hQY5-R2jsQtrOg-0GH4m0H1nK389X__fEcki-vWsh1A",
+      "scope": "The conjectured Bell diagonal identity is the scope of this review. The common minimizing decomposition conjecture and the analytic minimization problem have separate source coordinates.",
+      "source_statement": "The paragraph after Equation twenty five on page four reports numerical evidence for the Bell diagonal identity. Figure two on page five displays half of the entanglement distance."
+    },
+    "dependencies": "The frozen target imports Mathlib only. The separately prepared proof uses Trureturing's fixed theorem for the counterexample and compares its definitions with those frozen here.",
+    "domains": "States are complex four by four matrices in the two qubit product basis. Bell weights and direction vectors are real and every ensemble has a finite number of density matrices.",
+    "nonvacuity": "Every admissible Bell mixture has a singleton ensemble, and identity rotations give a feasible family at each site. A coordinate unit vector is a feasible Pauli direction.",
+    "preparer": "site-publication-dbc00c561b792197bc1a1f95ed059808f72aa8b5",
+    "reviewer": "site-review-hQY5-R2jsQtrOg-0GH4m0H1nK389X__fEcki-vWsh1A",
+    "source_sha256": "c06331b542ad80e1df54073afd75b652c33aad065bec8ead29e548d2064ba007",
+    "target_digest": "e7b798c478c6780a561d33241887d1d3f8a2a728b0a6ad9ba024b7a666c00f8b"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Arthur Vesperini",
+      "Ghofrane Bel-Hadj-Aissa",
+      "Roberto Franzosi"
+    ],
+    "locator": "arXiv:2205.07143v2. Applications, Bell diagonal states, page 4, after equation 25, and Figure 2 on page 5. The distance definitions are on page 3 in equations 17–22.",
+    "path": "README.md",
+    "prior_credit": "Vesperini, Bel-Hadj-Aissa and Franzosi proposed the identity on numerical grounds. Trureturing recorded the claim in issue 20089 and formalized a two-qubit counterexample.",
+    "revision": "dbc00c561b792197bc1a1f95ed059808f72aa8b5",
+    "sha256": "c06331b542ad80e1df54073afd75b652c33aad065bec8ead29e548d2064ba007"
+  },
+  "source_digest": "c06331b542ad80e1df54073afd75b652c33aad065bec8ead29e548d2064ba007",
+  "sources": {
+    "README.md": {
+      "sha256": "c06331b542ad80e1df54073afd75b652c33aad065bec8ead29e548d2064ba007"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Matrix\nopen scoped BigOperators ComplexOrder\n\nabbrev BellDistanceMatrix := Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℂ\n\ndef bellDistanceOnSite (μ : Fin 2) (U : Matrix (Fin 2) (Fin 2) ℂ) :\n    BellDistanceMatrix :=\n  if μ = 0 then Matrix.of (fun i j => if i.2 = j.2 then U i.1 j.1 else 0)\n  else Matrix.of (fun i j => if i.1 = j.1 then U i.2 j.2 else 0)\n\nnoncomputable def bellDistancePauli (i : Fin 3) : Matrix (Fin 2) (Fin 2) ℂ :=\n  if i = 0 then !![0, 1; 1, 0]\n  else if i = 1 then !![0, -Complex.I; Complex.I, 0]\n  else !![1, 0; 0, -1]\n\nnoncomputable def bellDistanceSitePauli (μ : Fin 2) (i : Fin 3) :\n    BellDistanceMatrix :=\n  bellDistanceOnSite μ (bellDistancePauli i)\n\nnoncomputable def bellDistanceSiteQCD (μ : Fin 2) (σ : BellDistanceMatrix) : ℝ :=\n  Complex.re (Matrix.trace (σ * σ)) -\n    sSup {x : ℝ | ∃ n : Fin 3 → ℝ,\n      (∑ i, n i ^ 2 = 1) ∧\n        x = Complex.re (Matrix.trace\n          (σ * (∑ i, (n i : ℂ) • bellDistanceSitePauli μ i) * σ *\n            (∑ i, (n i : ℂ) • bellDistanceSitePauli μ i)))}\n\nnoncomputable def bellDistanceRotated {k : ℕ} (μ : Fin 2) (p : Fin k → ℝ)\n    (ρs : Fin k → BellDistanceMatrix) (U : Fin k → Matrix.specialUnitaryGroup (Fin 2) ℂ) :\n    BellDistanceMatrix :=\n  ∑ j, (p j : ℂ) •\n    (bellDistanceOnSite μ (U j) * ρs j * Matrix.conjTranspose (bellDistanceOnSite μ (U j)))\n\nnoncomputable def bellDistanceED (ρ : BellDistanceMatrix) : ℝ :=\n  sInf {x : ℝ | ∃ (k : ℕ) (p : Fin k → ℝ) (ρs : Fin k → BellDistanceMatrix)\n      (_hp : ∀ j, 0 ≤ p j) (_hsum : ∑ j, p j = 1)\n      (_hstate : ∀ j, (ρs j).PosSemidef ∧ Matrix.trace (ρs j) = 1)\n      (_hmix : ∑ j, (p j : ℂ) • ρs j = ρ),\n    x = ∑ μ : Fin 2, sInf {y : ℝ | ∃ U, y = bellDistanceSiteQCD μ (bellDistanceRotated μ p ρs U)}}\n\nnoncomputable def bellDistanceBellProjector (α : Fin 4) : BellDistanceMatrix :=\n  Matrix.of fun i j =>\n    if α = 0 then\n      if i = (0, 0) ∧ j = (0, 0) then (1 / 2 : ℂ) else\n      if i = (1, 1) ∧ j = (1, 1) then (1 / 2 : ℂ) else\n      if i = (0, 0) ∧ j = (1, 1) then (1 / 2 : ℂ) else\n      if i = (1, 1) ∧ j = (0, 0) then (1 / 2 : ℂ) else 0\n    else if α = 1 then\n      if i = (0, 0) ∧ j = (0, 0) then (1 / 2 : ℂ) else\n      if i = (1, 1) ∧ j = (1, 1) then (1 / 2 : ℂ) else\n      if i = (0, 0) ∧ j = (1, 1) then (-1 / 2 : ℂ) else\n      if i = (1, 1) ∧ j = (0, 0) then (-1 / 2 : ℂ) else 0\n    else if α = 2 then\n      if i = (0, 1) ∧ j = (0, 1) then (1 / 2 : ℂ) else\n      if i = (1, 0) ∧ j = (1, 0) then (1 / 2 : ℂ) else\n      if i = (0, 1) ∧ j = (1, 0) then (1 / 2 : ℂ) else\n      if i = (1, 0) ∧ j = (0, 1) then (1 / 2 : ℂ) else 0\n    else\n      if i = (0, 1) ∧ j = (0, 1) then (1 / 2 : ℂ) else\n      if i = (1, 0) ∧ j = (1, 0) then (1 / 2 : ℂ) else\n      if i = (0, 1) ∧ j = (1, 0) then (-1 / 2 : ℂ) else\n      if i = (1, 0) ∧ j = (0, 1) then (-1 / 2 : ℂ) else 0\n\nnoncomputable def bellDistanceBellDiagonal (p : Fin 4 → ℝ) : BellDistanceMatrix :=\n  ∑ α, (p α : ℂ) • bellDistanceBellProjector α\n\ndef bellDistanceConcurrence (p : Fin 4 → ℝ) : ℝ :=\n  max 0 (2 * Finset.univ.sup' Finset.univ_nonempty p - 1)\n\ndef wishpool_target_prop : Prop :=\n  ¬ (∀ p : Fin 4 → ℝ, (∀ α, 0 ≤ p α) → ∑ α, p α = 1 →\n    bellDistanceED (bellDistanceBellDiagonal p) = 2 * (bellDistanceConcurrence p) ^ 2)\n",
+    "state": "preparing",
+    "target_digest": "e7b798c478c6780a561d33241887d1d3f8a2a728b0a6ad9ba024b7a666c00f8b"
+  },
+  "target_id": "proposition"
+}

@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The full simplex is included, with zero weights, pure Bell vertices and the separability threshold all admitted.",
+      "clause": "proposition",
+      "conclusion": "The frozen proposition asks for failure of the numerical identity at some admissible vector. Its proof is a refutation of the paper's universal identity.",
+      "definitions": "Each side uses the same Bell density matrix and the standard Bell diagonal concurrence. The entanglement distance is the sum over both optimized sites.",
+      "dependencies": "The target references its own Bell state, concurrence and distance definitions with Mathlib as its sole import.",
+      "hypotheses": "The implications require every Bell weight to be nonnegative and the sum to be one before testing the equality.",
+      "nonvacuity": "The four pure Bell vertices and the uniform vector are examples meeting both probability hypotheses.",
+      "quantifiers": "The universal equality ranges over every real four component Bell probability vector. The outer negation asserts an admissible counterexample.",
+      "scope_and_credit": "The three paper authors supplied the empirical candidate on page four and Figure two. Trureturing supplied the later full refutation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The truncation includes zero concurrence at and below the half threshold, while each pure Bell vertex has concurrence one.",
+      "clause": "bell-state-and-concurrence",
+      "conclusion": "The weighted sum yields the density matrix from Equation twenty four. The concurrence is the positive part of twice the largest Bell weight minus one.",
+      "definitions": "The four real projectors have diagonal halves and the indicated signed off diagonal halves. The finite maximum supplies the concurrence.",
+      "dependencies": "The matrix and finite maximum use the complex product basis and a finite real supremum, both available in Mathlib.",
+      "hypotheses": "The weights must be nonnegative and sum to one when the constructed matrix is used in the proposition. The definitions use that vector directly.",
+      "nonvacuity": "The four projectors have trace one, and a convex combination of them supplies a density operator for every admissible vector.",
+      "quantifiers": "The Bell construction uses four real weights and assigns each weight to the projector of its corresponding normalized Bell vector.",
+      "scope_and_credit": "The arXiv preprint gives the Bell basis and the state in Equation twenty four and invokes concurrence. Wootters is cited for concurrence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "All three coordinate axes and their negatives satisfy direction normalization. Both sites use the same prescription on their own factor.",
+      "clause": "site-quantum-correlation-distance",
+      "conclusion": "The site distance is the trace of the squared matrix minus the supremum of the ordered trace product with the same Pauli direction twice.",
+      "definitions": "The local Pauli acts on the chosen product factor. The trace quadratic form gives the variational form of the largest eigenvalue.",
+      "dependencies": "The target uses Mathlib matrix multiplication, trace, complex real part and ordered real supremum.",
+      "hypotheses": "The relevant inputs are Hermitian density operators and the direction lies on the real unit sphere. Taking real parts preserves the physical traces.",
+      "nonvacuity": "A coordinate unit vector gives a candidate, and continuity on the compact real unit sphere supplies boundedness of the quadratic form.",
+      "quantifiers": "Each of the two sites has an independent supremum over all triples of real Pauli coefficients whose squared sum is one.",
+      "scope_and_credit": "Equation four fixes the meaning of a site Pauli. Equations seventeen through nineteen of the original preprint give the site distance.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An empty index type gives weight sum zero and cannot enter. Singleton decompositions and zero component weights are admitted.",
+      "clause": "ensemble-domain",
+      "conclusion": "Only objective values coming from admissible finite decompositions enter the set used for the outer infimum.",
+      "definitions": "An ensemble consists of positive semidefinite trace one components, with their weighted matrix sum equal to the original state.",
+      "dependencies": "Finite matrix sums, positivity and trace one are expressed with Mathlib. Ordinary bounds follow on density inputs from the site trace form.",
+      "hypotheses": "Every component weight is nonnegative and the sum over the finite index type is one. Exact reconstruction is an additional conjunctive requirement.",
+      "nonvacuity": "A density matrix itself gives a singleton decomposition with weight one. In particular this applies to every admissible Bell mixture.",
+      "quantifiers": "The outer infimum ranges over all natural ensemble sizes and all real weight and complex density matrix families of those sizes.",
+      "scope_and_credit": "Equation twenty and its surrounding description define the source ensemble domain used by the original authors.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The identity matrix is admitted for every component, including in a singleton ensemble. A component of zero weight contributes zero after rotation.",
+      "clause": "component-rotations",
+      "conclusion": "The rotated density matrix is a weighted sum of conjugates, with the conjugate transpose on the right in each product.",
+      "definitions": "The one site matrix acts on its selected factor. The rotated component is conjugated before summing the matrices with their original weights.",
+      "dependencies": "The definition uses the two dimensional special unitary group, its matrix coercion, the site embedding and matrix conjugate transpose.",
+      "hypotheses": "The same admissible ensemble supplies the fixed weights and components during each site optimization. The rotation family varies inside that optimization.",
+      "nonvacuity": "Identity rotations form an admissible family on either site and return the original density matrix by reconstruction.",
+      "quantifiers": "For a fixed site and ensemble, each component index has its own matrix in the two dimensional special unitary group.",
+      "scope_and_credit": "Equation twenty one specifies a special unitary operation for each component on the chosen site.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The site set includes zero and one in the two qubit case. Equations seventeen to nineteen and the figures justify this reading of the printed sum.",
+      "clause": "entanglement-distance",
+      "conclusion": "The site correlation distance is evaluated on the rotated mixed state. The sum over the two sites is the objective minimized across ensembles.",
+      "definitions": "Entanglement distance takes a real infimum of the sum of sitewise infima of the correlation distance of the rotated mixture.",
+      "dependencies": "The outer and inner infima use Mathlib real order. The two qubit product factors and their Pauli embeddings are explicit in the target.",
+      "hypotheses": "The outer ensemble must reconstruct the fixed density matrix. The inner rotations obey the special unitary requirement at each component.",
+      "nonvacuity": "The singleton ensemble and identity rotation families give nonempty candidate sets. Unitary conjugation preserves the density conditions.",
+      "quantifiers": "One outer ensemble is shared by two site terms. Each site independently quantifies over its own family of component rotations.",
+      "scope_and_credit": "Equation twenty two supplies the nested variational structure. Figures two and three fix its two site normalization in this review.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "44ac4bc2b58684e5f599b22aa8bddd50d35203129433c300d932333b6ffaa06a",
+  "repository": "lean4human/L4H-20261210-235502-95D9-RefuteBellDiagonalEntanglementDistanceFormula",
+  "reviewer_operation": "site-review-hQY5-R2jsQtrOg-0GH4m0H1nK389X__fEcki-vWsh1A",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript and Lean target account for the complete empirical Bell diagonal identity and its explicit counterexample direction. Equation twenty four locates the input family. Equations seventeen through twenty two locate the distance and both levels of optimization. Figures two and three give the two site normalization and explain the factor of two in the identity. The original authors supplied the numerical conjecture, and the separately cited Trureturing declaration gives its refutation.",
+  "source_digest": "c06331b542ad80e1df54073afd75b652c33aad065bec8ead29e548d2064ba007",
+  "target_id": "proposition"
+}
