@@ -8,7 +8,7 @@ open D5.S3.Quantum.FiniteDimensional
 open D5.S3.Quantum.Information.StabilizerPairLocalUnitaryInequivalence
 open D5.S3.Quantum.Entanglement.LocalMarginalCorrelationBlindSpot
 open D5.S3.Quantum.Information.EntanglementDistanceBellDiagonalRefutation
-  (onSite sitePauli siteQCD rotated ED bellProjector bellDiagonal concurrence claim result)
+  (onSite sitePauli bellProjector)
 
 private theorem bellDistanceOnSite_eq : bellDistanceOnSite = onSite := rfl
 
@@ -34,7 +34,18 @@ private theorem bellDistanceBellProjector_eq : bellDistanceBellProjector = bellP
       D5.S3.QuantumBounds.CHSHWitness.complex_sqrt_two_inv_mul_self] <;> norm_num <;> ring
 
 theorem wishpool_solution : wishpool_target_prop := by
-  simpa only [wishpool_target_prop, claim, bellDistanceED, ED,
-    bellDistanceBellDiagonal, bellDiagonal, bellDistanceBellProjector_eq,
-    bellDistanceConcurrence, concurrence, bellDistanceSiteQCD, siteQCD,
-    bellDistanceRotated, rotated, bellDistanceSitePauli_eq, bellDistanceOnSite_eq] using result
+  simpa only [
+    wishpool_target_prop,
+    D5.S3.Quantum.Information.EntanglementDistanceBellDiagonalRefutation.claim,
+    bellDistanceED, D5.S3.Quantum.Information.EntanglementDistanceBellDiagonalRefutation.ED,
+    bellDistanceBellDiagonal,
+    D5.S3.Quantum.Information.EntanglementDistanceBellDiagonalRefutation.bellDiagonal,
+    bellDistanceBellProjector_eq,
+    bellDistanceConcurrence,
+    D5.S3.Quantum.Information.EntanglementDistanceBellDiagonalRefutation.concurrence,
+    bellDistanceSiteQCD,
+    D5.S3.Quantum.Information.EntanglementDistanceBellDiagonalRefutation.siteQCD,
+    bellDistanceRotated,
+    D5.S3.Quantum.Information.EntanglementDistanceBellDiagonalRefutation.rotated,
+    bellDistanceSitePauli_eq, bellDistanceOnSite_eq] using
+    D5.S3.Quantum.Information.EntanglementDistanceBellDiagonalRefutation.result
